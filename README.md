@@ -63,7 +63,7 @@ npm run deploy    # builds, checks, and publishes to nilarahills.com
 
 ## Blog (weekly, automatic)
 
-Travel guides live at `/blog/`. Ten posts are written and scheduled for Wednesdays (25 Nov 2026 to 27 Jan 2027).
+The Blog (in the main menu) lives at `/blog/`. Ten posts are written and scheduled for Wednesdays (25 Nov 2026 to 27 Jan 2027).
 They live in `src/posts/`, and a post goes live only when the weekly task lists it in `src/published.json`.
 See `src/posts/README.md` for the publish gate and writing rules, and `research-notes/` for each post's sources.
 

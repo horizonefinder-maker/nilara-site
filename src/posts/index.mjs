@@ -10,5 +10,6 @@ import brahmagiri from './brahmagiri-trek-thirunelli.mjs';
 import irupu from './irupu-falls-from-wayanad.mjs';
 import bengaluru from './bangalore-to-mananthavady-by-road.mjs';
 import pazhassi from './pazhassi-tomb-mananthavady.mjs';
+import mananthavadyPeak from './mananthavady-wayanad-peak-season.mjs';
 
-export const POSTS = [kuruva, banasura, thirunelli, tholpetty, edakkal, bestTime, brahmagiri, irupu, bengaluru, pazhassi];
+export const POSTS = [kuruva, banasura, thirunelli, tholpetty, edakkal, bestTime, brahmagiri, irupu, bengaluru, pazhassi, mananthavadyPeak];

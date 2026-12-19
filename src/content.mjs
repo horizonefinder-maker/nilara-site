@@ -12,6 +12,7 @@ export const NAV = [
   { path: '/corporate-outings/', label: 'Corporate' },
   { path: '/places-near-mananthavady/', label: 'Nearby' },
   { path: '/how-to-reach/', label: 'How to reach' },
+  { path: '/blog/', label: 'Blog' },
 ];
 
 export const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
