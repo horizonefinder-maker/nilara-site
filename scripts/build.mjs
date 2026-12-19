@@ -77,7 +77,8 @@ const usedImages = new Map(); // page path -> Set of image keys (for the image s
 function helpers(page) {
   const used = new Set();
   usedImages.set(page.path, used);
-  const waText = encodeURIComponent('Hello, I would like to check availability at Nilara Hills Resort.');
+  // The WhatsApp message names the page it came from, so each enquiry shows which page brought it in.
+  const waText = encodeURIComponent(waMessage(page));
   const enquireHref = cfg.whatsapp ? `https://wa.me/${cfg.whatsapp.replace(/\D/g, '')}?text=${waText}` : '/#book';
   return {
     cfg,
@@ -103,6 +104,17 @@ function helpers(page) {
     aside: (title, text) => `<aside class="aside"><h2>${title}</h2><p>${text}</p>${contactList()}<a class="button" href="#book">Send an enquiry <span aria-hidden="true">→</span></a></aside>`,
     enquiry,
   };
+}
+function waMessage(page) {
+  const from = page.home ? 'your website' : page.post ? `your blog post "${page.post.h1}"` : `your ${page.crumb} page`;
+  return `Hello, I saw ${from} and would like to check availability at Nilara Hills Resort.`;
+}
+// Mobile: a call / WhatsApp bar fixed to the bottom of the screen on every page.
+function callBar(page) {
+  const items = [];
+  if (cfg.phone) items.push(`<a class="callbar-call" href="tel:${cfg.phone.replace(/[^\d+]/g, '')}">Call now</a>`);
+  if (cfg.whatsapp) items.push(`<a class="callbar-wa" href="https://wa.me/${cfg.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(waMessage(page))}" rel="noopener">WhatsApp</a>`);
+  return items.length ? `<nav class="callbar" aria-label="Contact Nilara Hills">${items.join('')}</nav>` : '';
 }
 function addressLine() {
   const a = cfg.address;
@@ -192,6 +204,7 @@ function postPage(post, isLive) {
       <article>
         <p class="post-meta">By the ${esc(cfg.shortName)} team · ${isLive ? `Published <time datetime="${p.published}">${longDate(p.published)}</time>` : `<strong>Draft — scheduled for ${longDate(p.publishDate)}</strong>`} · Facts checked ${longDate(p.checked)}</p>
         <div class="post-body">${body}</div>
+        <div class="post-cta"><p><b>Planning a trip to north Wayanad?</b> Stay at ${esc(cfg.shortName)}, a boutique resort ${cfg.distanceFromTown} from Mananthavady. Send your dates and number of guests, and we will confirm availability.</p>${h.cta('button', 'WhatsApp your dates')}</div>
         ${p.faq?.length ? `<section class="post-faq"><h2>Quick answers</h2>${p.faq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>` : ''}
         <section class="post-sources"><h2>Sources</h2><p>Read on the dates shown. Timings, fees and rules change, so check again close to your trip.</p><ul>${p.sources.map(([t, u, d]) => `<li><a href="${u}" rel="noopener">${t}</a> — read ${longDate(d)}</li>`).join('')}</ul></section>
         <div class="author-box"><b>Written by the ${esc(cfg.shortName)} team</b><p>${esc(cfg.shortName)} is a boutique resort ${cfg.distanceFromTown} from Mananthavady, run by ${esc(cfg.operator)}. We write these guides for guests planning days out in north Wayanad, using the official sources listed above. See ${h.link('/places-near-mananthavady/', 'places to visit near Mananthavady')} or ${h.link('/blog/', 'all posts on the blog')}.</p></div>
@@ -284,9 +297,10 @@ ${hero ? `<link rel="preload" as="image" href="${hero.src}" imagesrcset="${hero.
   </div>
   <div class="footer-bottom"><span>© <span id="year">${new Date().getFullYear()}</span> ${esc(cfg.name)}, Mananthavady, Wayanad. By ${esc(cfg.operator)}.</span><span>Made for unhurried days.</span></div>
 </div></footer>
+${callBar(page)}
 <script>
 (function(){var t=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));t.textContent=o?'×':'☰'});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰'})});
-var f=document.getElementById('enquiry-form');if(f){f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),l=[];d.forEach(function(v,k){if(v)l.push(k.charAt(0).toUpperCase()+k.slice(1)+': '+v)});var m='Enquiry for Nilara Hills Resort\\n'+l.join('\\n');${cfg.whatsapp ? `location.href='https://wa.me/${cfg.whatsapp.replace(/\D/g, '')}?text='+encodeURIComponent(m);` : `location.href='mailto:${cfg.email}?subject='+encodeURIComponent('Stay enquiry — Nilara Hills')+'&body='+encodeURIComponent(m);`}})}})();
+var f=document.getElementById('enquiry-form');if(f){f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),l=[];d.forEach(function(v,k){if(v)l.push(k.charAt(0).toUpperCase()+k.slice(1)+': '+v)});var m='Enquiry for Nilara Hills Resort (from '+location.pathname+')\\n'+l.join('\\n');${cfg.whatsapp ? `location.href='https://wa.me/${cfg.whatsapp.replace(/\D/g, '')}?text='+encodeURIComponent(m);` : `location.href='mailto:${cfg.email}?subject='+encodeURIComponent('Stay enquiry — Nilara Hills')+'&body='+encodeURIComponent(m);`}})}})();
 </script>
 </body>
 </html>
