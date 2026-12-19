@@ -171,7 +171,7 @@ export const PAGES = [
         </ul>
         <figure>${h.img('room1', { sizes: '(max-width:900px) 100vw, 760px' })}<figcaption>${h.caption('room1')}</figcaption></figure>
         <h2 id="a-frame">A-Frame cottages</h2>
-        <p>Two fully air-conditioned A-Frame cottages with a cosy, sloping-roof design — a favourite with couples and small families.</p>
+        <p>Two fully air-conditioned A-Frame cottages with a cosy, sloping-roof design — a favourite with couples and small families. New to A-frames? Read ${h.post('a-frame-stay-wayanad', 'our guide to an A-frame stay in Wayanad')}.</p>
         <ul><li><strong>Occupancy</strong> — 2 adults and 2 children below 6; maximum 4 guests.</li></ul>
         <figure>${h.img('room2', { sizes: '(max-width:900px) 100vw, 760px' })}<figcaption>${h.caption('room2')}</figcaption></figure>
         <h2>Included with every stay</h2>

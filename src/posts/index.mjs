@@ -11,5 +11,6 @@ import irupu from './irupu-falls-from-wayanad.mjs';
 import bengaluru from './bangalore-to-mananthavady-by-road.mjs';
 import pazhassi from './pazhassi-tomb-mananthavady.mjs';
 import mananthavadyPeak from './mananthavady-wayanad-peak-season.mjs';
+import aFrame from './a-frame-stay-wayanad.mjs';
 
-export const POSTS = [kuruva, banasura, thirunelli, tholpetty, edakkal, bestTime, brahmagiri, irupu, bengaluru, pazhassi, mananthavadyPeak];
+export const POSTS = [kuruva, banasura, thirunelli, tholpetty, edakkal, bestTime, brahmagiri, irupu, bengaluru, pazhassi, mananthavadyPeak, aFrame];
