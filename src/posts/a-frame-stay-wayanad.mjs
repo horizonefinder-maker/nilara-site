@@ -17,7 +17,7 @@ export default {
   hub: false,
   keyword: 'a frame stay wayanad',
   checked: '2026-12-19',
-  ogImage: 'hero',
+  ogImage: 'aframeRoom',
   cardLabel: 'Where to stay',
   title: 'A-Frame Stay in Wayanad: Cottages at Nilara Hills, Mananthavady',
   description: 'Thinking of an A-frame stay in Wayanad? What an A-frame cottage is, why the shape suits the hills, who it is best for, and the AC A-Frames at Nilara Hills.',
@@ -39,13 +39,16 @@ export default {
 <p>The sloping walls make the room feel snug, which is a big part of the charm, especially on a cold, misty Wayanad night. Layouts differ from one A-frame to the next, so if the floor plan matters to you, ask the property for photos of the inside before you book.</p>
 
 <h2>What are the A-Frame cottages at Nilara Hills like?</h2>
-<p>Nilara Hills, a boutique resort 2.5 km from Mananthavady town, has two A-Frame cottages, alongside eight two-bedroom cottages. Both A-Frames are fully air-conditioned and have the cosy, sloping-roof design described above.</p>
+<p>Nilara Hills, a boutique resort 2.5 km from Mananthavady town, has two A-Frame cottages, alongside eight two-bedroom cottages. Both A-Frames are fully air-conditioned and have the cosy, sloping-roof design described above. Inside, the sloping wood-panelled roof frames a double bed, a sofa and a small table for two, on a wooden floor.</p>
 <ul>
   <li><b>Who can stay:</b> 2 adults and 2 children below 6, up to 4 guests in all.</li>
   <li><b>Breakfast:</b> included. Lunch and dinner can be arranged on request.</li>
   <li><b>Around you:</b> the swimming pool, a kids’ play area and BBQ facility. A campfire can be arranged on request.</li>
   <li><b>Timings:</b> check-in from 2 PM, check-out by 11 AM.</li>
 </ul>
+<figure>${h.img('aframeRoom', { sizes: '(max-width:900px) 100vw, 760px' })}<figcaption>${h.caption('aframeRoom')}</figcaption></figure>
+<figure>${h.img('aframeBed', { sizes: '(max-width:900px) 100vw, 760px' })}<figcaption>${h.caption('aframeBed')}</figcaption></figure>
+<figure>${h.img('aframeSitout', { sizes: '(max-width:900px) 100vw, 760px' })}<figcaption>${h.caption('aframeSitout')}</figcaption></figure>
 <p>See the ${h.link('/cottages/#a-frame', 'A-Frame cottages and tariff')} on our Cottages page.</p>
 <p class="todo">[ASHWIN-LINE] Describe the inside of the Nilara A-Frames in your own words: the beds, the bathroom, any loft or sit-out, and what guests like most about them.</p>
 

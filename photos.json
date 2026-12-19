@@ -12,6 +12,9 @@
     { "key": "dining",   "file": "B8DF552D-8FD0-4280-9B3B-83CA03A8BB55.png", "slug": "outdoor-dining-terrace-nilara-hills",           "alt": "Outdoor dining terrace for meals at Nilara Hills Resort, Wayanad", "caption": "Outdoor dining" },
     { "key": "night",    "file": "1B6CC934-A86F-469F-9DE5-B4AB91C38263.png", "slug": "nilara-hills-resort-wayanad-by-night",          "alt": "Nilara Hills Resort, Wayanad, lit up at night", "caption": "The resort by night" },
     { "key": "garden",   "file": "37935759-42C9-4885-91F4-1B81BBBC0797.png", "slug": "garden-pool-evening-nilara-hills",              "alt": "Garden and pool area in the evening at Nilara Hills, Mananthavady", "caption": "Garden and pool in the evening" },
+    { "key": "aframeRoom", "file": "a-frame-room-sofa.jpg",      "slug": "a-frame-cottage-interior-wayanad-nilara-hills", "alt": "Inside an AC A-Frame cottage at Nilara Hills, Wayanad: sloping wood-panelled roof, sofa, table for two and bed", "caption": "Inside an A-Frame cottage" },
+    { "key": "aframeBed",  "file": "a-frame-bed-from-above.jpg", "slug": "a-frame-cottage-bed-mananthavady-nilara-hills",  "alt": "Double bed, wooden floor and a table for two in an A-Frame cottage at Nilara Hills, Mananthavady, seen from above", "caption": "The A-Frame bedroom, seen from above" },
+    { "key": "aframeSitout","file": "a-frame-sit-out.jpg",       "slug": "a-frame-sit-out-wayanad-nilara-hills",           "alt": "Sit-out with a table and four chairs beside the red tiled A-Frame roof at Nilara Hills, Wayanad", "caption": "A sit-out beside the A-Frame roof" },
     { "key": "logo",     "file": "nilarahills-logo.png",                     "slug": "nilara-hills-resort-logo", "alt": "Nilara Hills Resort logo", "caption": "", "logo": true },
     { "key": "hfLogo",   "file": "horizon-finder-logo.png",                  "slug": "horizon-finder-india-logo", "alt": "Horizon Finder India logo", "caption": "", "logo": true }
   ]
