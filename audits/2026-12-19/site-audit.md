@@ -47,3 +47,17 @@ Three things hold it back, in order:
 2. Decide on finding 3 (AI assistants) in Cloudflare.
 3. Fix the weekly task so the overdue posts start going out.
 4. In Search Console: resubmit the sitemap and request indexing for `/blog/` and the new post.
+
+## Follow-up, 19 Dec 2026 (later the same day)
+
+| # | Status |
+|---|---|
+| 1 | Fixed in code: deploys now run from GitHub Actions on every push. Goes live as soon as the `CLOUDFLARE_API_TOKEN` secret is added and the workflow is run. |
+| 2 | Caught up: Kuruva, Banasura, Thirunelli and Tholpetty added to `src/published.json`; they go live with the next deploy. The weekly run on Wednesdays 13:45 IST publishes the rest (Edakkal next, 23 Dec). The Windows task had never run (no `publish-run.log` on the PC). |
+| 3 | Partly: the site's own robots.txt now welcomes search engines and user-triggered AI agents and disallows only AI training crawlers. On 19 Dec the zone's managed robots.txt setting read as off, but Cloudflare's AI Crawl Control still lists user-triggered agents as "only on ad pages", and a live fetch by Claude was still refused by robots.txt. Changing that is Ashwin's call in the Cloudflare dashboard. |
+| 4 | Will resolve once the Cloudflare managed block is off: only the site's own `User-agent: *` group remains. |
+| 5 | Open: needs Nilara's Instagram / Facebook / Google Business Profile URLs. |
+| 6 | Open: Ashwin to resubmit the sitemap in Search Console after the deploy. |
+| 7 | Fixed: `lastmod` now uses each page's real date (post publish/fact-check date, newest post for /blog/, last commit for other pages). |
+| 8 | Fixed: Valliyoorkavu shown as 3–5 km. |
+| 9 | Not done (optional). |

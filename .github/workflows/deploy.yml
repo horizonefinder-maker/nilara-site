@@ -1,0 +1,105 @@
+# Builds, checks and deploys nilarahills.com from GitHub, so nothing depends on a PC being switched on.
+#   - every push to main: build, run the SEO checks, deploy
+#   - every Wednesday 13:45 IST: also publish the blog post that is due (at most one), check it is live,
+#     roll back if not, and commit "publish: <slug>"
+#   - Actions → "Build, publish and deploy" → Run workflow: deploy now (tick the box to also publish a due post)
+# Needs one repository secret: CLOUDFLARE_API_TOKEN (Cloudflare template "Edit Cloudflare Workers").
+name: Build, publish and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '15 8 * * 3'   # 08:15 UTC = 13:45 IST, Wednesdays
+  workflow_dispatch:
+    inputs:
+      publish_due:
+        description: 'Also publish the blog post that is due today'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-nilarahills
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: 49cf1c186dc08ba000fe89fd9c4bf6e8
+  HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, for each page's real last-changed date in the sitemap
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Pick the post that is due
+        id: publish
+        if: github.event_name == 'schedule' || inputs.publish_due
+        run: |
+          node scripts/blog.mjs due > due.json
+          node -e '
+            const g = require("./due.json");
+            const out = [`### Blog gate ${g.today}`];
+            for (const h of g.held) out.push(`- HELD ${h.slug} (scheduled ${h.date}): ${h.reason}`);
+            for (const n of g.notes) out.push(`- NOTE ${n}`);
+            out.push(g.due ? `- DUE ${g.due.slug}` : `- Nothing due.${g.next ? ` Next: ${g.next.slug} on ${g.next.date}` : ""}`);
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join("\n") + "\n");
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `slug=${g.due ? g.due.slug : ""}\n`);
+          '
+          slug=$(node -e 'const g=require("./due.json");process.stdout.write(g.due?g.due.slug:"")')
+          if [ -n "$slug" ]; then node scripts/blog.mjs publish "$slug"; fi
+
+      - name: Build and run the SEO checks
+        run: node scripts/build.mjs --check && node scripts/check.mjs
+
+      - name: Deploy to Cloudflare
+        if: env.HAS_TOKEN == 'true'
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      - name: No Cloudflare token yet
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::CLOUDFLARE_API_TOKEN is not set, so the site was built and checked but not deployed."
+
+      - name: Check the new post is live
+        if: env.HAS_TOKEN == 'true' && steps.publish.outputs.slug != ''
+        run: |
+          url="https://nilarahills.com/blog/${{ steps.publish.outputs.slug }}/"
+          for i in $(seq 1 12); do
+            sleep 10
+            if curl -fsS "$url?v=$(date +%s)" | grep -q "/blog/${{ steps.publish.outputs.slug }}/"; then echo "Live: $url"; exit 0; fi
+          done
+          echo "::error::$url did not answer correctly within 2 minutes"; exit 1
+
+      - name: Commit the publish
+        if: env.HAS_TOKEN == 'true' && steps.publish.outputs.slug != ''
+        run: |
+          git config user.name "nilara-publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/published.json
+          git commit -m "publish: ${{ steps.publish.outputs.slug }}"
+          git push || (git pull --rebase && git push)
+          echo "- PUBLISHED ${{ steps.publish.outputs.slug }}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Roll back
+        if: failure() && env.HAS_TOKEN == 'true' && steps.publish.outputs.slug != ''
+        run: |
+          git checkout -- src/published.json
+          node scripts/build.mjs --check && node scripts/check.mjs && npx wrangler deploy
+          echo "- ROLLED BACK ${{ steps.publish.outputs.slug }}: the previous site was redeployed" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

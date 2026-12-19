@@ -2,6 +2,7 @@
 // search-friendly names, Google's structured data, sitemap.xml (with images) and robots.txt.
 //   npm run build          build dist/
 //   npm run build -- --check   build and fail if anything a release needs is missing
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -312,13 +313,27 @@ const notFound = await render({ path: '/404', title: 'Page not found | Nilara Hi
 writeFileSync(join(DIST, '404.html'), notFound.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">').replace(/<link rel="canonical"[^>]*>\n/, ''));
 
 const today = new Date().toISOString().slice(0, 10);
+// lastmod: the real date a page last changed, so Google can trust it. Posts use their publish or fact-check date,
+// the blog index its newest post, and the other pages the last commit that touched what they are built from.
+function gitDate(...files) {
+  try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: ROOT, encoding: 'utf8' }).trim() || today; } catch { return today; }
+}
+const siteDate = gitDate('src/content.mjs', 'src/styles.css', 'site.config.json', 'photos.json', 'scripts/build.mjs');
+function lastmod(p) {
+  if (p.post) return [p.post.published, p.post.checked].filter(Boolean).sort().at(-1);
+  if (p.blogIndex) return [siteDate, ...LIVE.map((x) => x.published)].sort().at(-1);
+  return siteDate;
+}
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${[...PAGES, ...BLOG_PAGES].map((p) => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod>${[...usedImages.get(p.path)].filter((k) => !IMG[k].logo).map((k) => `<image:image><image:loc>${abs(IMG[k].src)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
+${[...PAGES, ...BLOG_PAGES].map((p) => `  <url><loc>${abs(p.path)}</loc><lastmod>${lastmod(p)}</lastmod>${[...usedImages.get(p.path)].filter((k) => !IMG[k].logo).map((k) => `<image:image><image:loc>${abs(IMG[k].src)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `;
 writeFileSync(join(DIST, 'sitemap.xml'), sitemap);
-writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+// Search engines and AI assistants fetching a page for a person (ChatGPT-User, Claude-User, Perplexity-User and the
+// like) are welcome. Crawlers that only collect training data are not, matching the Cloudflare AI training setting.
+const TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'meta-externalagent', 'cohere-training-data-crawler'];
+writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI training crawlers\n${TRAINING_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nDisallow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 writeFileSync(join(DIST, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#17372c"/><circle cx="32" cy="32" r="22" fill="none" stroke="#c7963c" stroke-width="2.5"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#c7963c">N</text></svg>`);
 await sharp(Buffer.from(readFileSync(join(DIST, 'favicon.svg')))).resize(180, 180).png().toFile(join(DIST, 'apple-touch-icon.png'));
 writeFileSync(join(DIST, '_headers'), `/images/*\n  Cache-Control: public, max-age=2592000\n/*.svg\n  Cache-Control: public, max-age=2592000\n`);

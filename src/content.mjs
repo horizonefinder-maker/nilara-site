@@ -38,7 +38,7 @@ export function time12(hhmm) {
 // Places near Mananthavady. Distances are approximate road distances from Mananthavady town
 // (Kerala Tourism and Wikivoyage); Nilara Hills is a further 2.5 km. Check against Google Maps before relying on them.
 export const PLACES = [
-  { name: 'Valliyoorkavu Bhagavathy Temple', km: '3', text: 'One of Wayanad’s best-known temples, just outside Mananthavady town. Its festival in March draws people from across the district.' },
+  { name: 'Valliyoorkavu Bhagavathy Temple', km: '3–5', text: 'One of Wayanad’s best-known temples, just outside Mananthavady town. Its festival in March draws people from across the district.' },
   { name: 'Pazhassi Tomb and Museum', km: 'In town', text: 'The memorial to Pazhassi Raja, the Kerala Varma king who fought the British from the forests of Wayanad, with a small museum and garden.' },
   { name: 'Kuruva Island (Kuruva Dweep)', km: '17', text: 'A cluster of river islands on the Kabini with bamboo rafts, rope bridges and quiet forest walks. Entry is limited each day, so go early.' },
   { name: 'Tholpetty Wildlife Sanctuary', km: '20–24', text: 'Part of the Wayanad Wildlife Sanctuary on the Coorg road. Morning and evening jeep safaris often see elephants, gaur and deer.' },

@@ -108,7 +108,11 @@ for (const file of pages) {
 
 const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${BASE}/sitemap.xml`)) problems.push('robots.txt does not point to the sitemap');
-if (/Disallow:\s*\/\s*$/m.test(robots.split('User-agent: *')[1] || '')) problems.push('robots.txt blocks every search engine');
+const starGroup = (robots.split('User-agent: *')[1] || '').split(/\n\s*\n/)[0];
+if (/Disallow:\s*\/\s*$/m.test(starGroup)) problems.push('robots.txt blocks every search engine');
+for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'PerplexityBot', 'ChatGPT-User', 'Claude-User', 'Perplexity-User']) {
+  if (new RegExp(`User-agent: ${bot}\\b`, 'i').test(robots)) problems.push(`robots.txt has a rule for ${bot}; search and user-triggered AI agents should fall under "User-agent: *"`);
+}
 if (!existsSync(join(DIST, '404.html'))) problems.push('no 404 page');
 
 console.log(`Checked ${pages.length} pages.`);

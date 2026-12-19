@@ -1,6 +1,10 @@
 {
   "_help": "Blog posts that are live, with the date each went live. The weekly publisher adds one line here; do not add posts by hand unless you mean to publish them. Remove a line and run npm run deploy to take a post down.",
   "posts": {
-    "mananthavady-wayanad-peak-season": "2026-12-19"
+    "mananthavady-wayanad-peak-season": "2026-12-19",
+    "kuruva-island-wayanad-guide": "2026-12-19",
+    "banasura-sagar-dam-guide": "2026-12-19",
+    "thirunelli-temple-guide": "2026-12-19",
+    "tholpetty-wildlife-sanctuary-safari": "2026-12-19"
   }
 }

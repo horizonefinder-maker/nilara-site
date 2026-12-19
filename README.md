@@ -61,21 +61,23 @@ npm run deploy    # builds, checks, and publishes to nilarahills.com
    This is what puts Nilara Hills on the map results for "Wayanad stay".
 3. Test the structured data at search.google.com/test/rich-results with `https://nilarahills.com/`.
 
-## Blog (weekly, automatic)
+## Blog and deploys (automatic, from GitHub)
 
-The Blog (in the main menu) lives at `/blog/`. Ten posts are written and scheduled for Wednesdays (25 Nov 2026 to 27 Jan 2027).
-They live in `src/posts/`, and a post goes live only when the weekly task lists it in `src/published.json`.
-See `src/posts/README.md` for the publish gate and writing rules, and `research-notes/` for each post's sources.
+Deploys and the weekly blog post run on **GitHub Actions** (`.github/workflows/deploy.yml`), so nothing depends
+on a PC being on:
 
-```powershell
-node scripts/blog.mjs status                 # the schedule
-.\scripts\publish-due.ps1 -DryRun          # what the weekly task would do today
-Get-Content .\publish-log.md -Tail 3         # what it did
-```
+- **Every push to `main`**: build, SEO checks, deploy to nilarahills.com.
+- **Every Wednesday 13:45 IST**: also publish the one blog post that is due, check it is live (roll back if not),
+  and commit "publish: <slug>". Held posts and notes appear in the run's summary.
+- **By hand**: GitHub → Actions → "Build, publish and deploy" → Run workflow (tick the box to also publish a due post).
 
-The task "Nilara Blog Publisher" (set up once with `scripts\register-task.ps1`) runs every Wednesday at 13:45:
-it pulls from GitHub, publishes at most one due post, deploys, checks the live page (rolls back if it fails),
-then commits "publish: <slug>" and pushes.
+One-time setup: add the repository secret `CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens →
+Create Token → template "Edit Cloudflare Workers", account HF-CRM, zone nilarahills.com).
+
+Posts live in `src/posts/`; a post is live only when listed in `src/published.json`. See `src/posts/README.md`
+for the publish gate and writing rules, and `research-notes/` for each post's sources.
+`node scripts/blog.mjs status` shows the schedule. `npm run deploy` from a PC still works as a manual fallback.
+The old Windows task scripts (`scripts/publish-due.ps1`, `register-task.ps1`) are no longer needed.
 
 ## Changing the site later
 
