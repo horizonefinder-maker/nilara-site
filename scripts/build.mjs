@@ -390,7 +390,7 @@ writeFileSync(join(DIST, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg
 await sharp(Buffer.from(readFileSync(join(DIST, 'favicon.svg')))).resize(180, 180).png().toFile(join(DIST, 'apple-touch-icon.png'));
 // Files copied as they are, such as the Google Search Console verification file.
 if (existsSync(join(ROOT, 'static'))) cpSync(join(ROOT, 'static'), DIST, { recursive: true, filter: (src) => !src.endsWith('README.txt') });
-writeFileSync(join(DIST, '_headers'), `/images/*\n  Cache-Control: public, max-age=2592000\n/*.svg\n  Cache-Control: public, max-age=2592000\n`);
+writeFileSync(join(DIST, '_headers'), `/images/*\n  Cache-Control: public, max-age=2592000\n/*.svg\n  Cache-Control: public, max-age=2592000\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n`);
 
 console.log(`Built ${PAGES.length} pages, ${LIVE.length} live blog post(s)${drafts ? ` and ${PREVIEWS.length} draft preview(s) (noindex)` : ''}, ${Object.keys(IMG).length} photos, sitemap.xml and robots.txt into dist/.`);
 if (missing.length) {
