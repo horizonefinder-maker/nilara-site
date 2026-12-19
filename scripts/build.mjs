@@ -347,7 +347,45 @@ writeFileSync(join(DIST, 'sitemap.xml'), sitemap);
 // Search engines and AI assistants fetching a page for a person (ChatGPT-User, Claude-User, Perplexity-User and the
 // like) are welcome. Crawlers that only collect training data are not, matching the Cloudflare AI training setting.
 const TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'meta-externalagent', 'cohere-training-data-crawler'];
-writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI training crawlers\n${TRAINING_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nDisallow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI training crawlers\n${TRAINING_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nDisallow: /\n\nSitemap: ${BASE}/sitemap.xml\n# Guide to this site for AI assistants: ${BASE}/llms.txt\n`);
+
+// llms.txt: a plain-language guide to the site for AI assistants (llmstxt.org format). Rebuilt on every deploy,
+// so new blog posts are listed automatically. Facts come from site.config.json and the page texts.
+{
+  const a = cfg.address;
+  const r = cfg.rates || {};
+  const inrL = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
+  const line = (p) => `- [${p.title}](${abs(p.path)}): ${p.description}`;
+  const lines = [
+    `# ${cfg.name}`,
+    '',
+    `> Boutique resort ${cfg.distanceFromTown} from Mananthavady town in north Wayanad, Kerala, India, run by ${cfg.operator}. Eight two-bedroom cottages and two air-conditioned A-Frame cottages around a swimming pool, with breakfast included, a kids' play area, BBQ, a DJ hall and a 150-seat conference hall. Suits families, couples, friends' groups and corporate outings.`,
+    '',
+    '## Key facts',
+    `- Name: ${cfg.name} (also: Nilara Hills Resort, ${cfg.shortName}). Described as a boutique resort.`,
+    `- Address: ${[a.street, a.district, a.region].filter(Boolean).join(', ')} ${a.postalCode}, India. Map: ${cfg.mapsUrl}`,
+    `- Phone: ${cfg.phone}. WhatsApp: ${cfg.whatsapp}. Email: ${cfg.email}.`,
+    `- Check-in ${time12(cfg.checkIn)}, check-out ${time12(cfg.checkOut)}.`,
+    '- Two-bedroom cottage: 4 adults and 2 children below 6, up to 7 guests; 5 have one AC bedroom, 3 are non-AC.',
+    '- A-Frame cottage: fully air-conditioned; 2 adults and 2 children below 6, up to 4 guests.',
+    ...(cfg.showPrices && r.cottageAc ? [`- Tariff per night with breakfast: two-bedroom cottage with one AC room ${inrL(r.cottageAc)}, non-AC two-bedroom cottage ${inrL(r.cottageNonAc)}, AC A-Frame ${inrL(r.aFrame)}. Rates can change on peak dates; the resort confirms the price when you book.`] : []),
+    '- Nearby: Mananthavady town and Pazhassi Tomb (2.5 km), Valliyoorkavu Temple, Kuruva Island, Tholpetty Wildlife Sanctuary, Thirunelli Temple.',
+    '- To book: send dates and number of guests on WhatsApp or by phone; the team confirms availability.',
+    '',
+    '## Pages',
+    ...PAGES.map(line),
+    '',
+    '## Travel guides (blog)',
+    `- [${blogIndex.title}](${abs(blogIndex.path)}): ${blogIndex.description}`,
+    ...LIVE.map((p) => `- [${p.title}](${abs(`/blog/${p.slug}/`)}): ${p.description}`),
+    '',
+    '## Optional',
+    `- [Sitemap](${BASE}/sitemap.xml)`,
+    `- [Operator: ${cfg.operator}](${cfg.operatorUrl})`,
+    '',
+  ];
+  writeFileSync(join(DIST, 'llms.txt'), lines.join('\n'));
+}
 writeFileSync(join(DIST, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#17372c"/><circle cx="32" cy="32" r="22" fill="none" stroke="#c7963c" stroke-width="2.5"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#c7963c">N</text></svg>`);
 await sharp(Buffer.from(readFileSync(join(DIST, 'favicon.svg')))).resize(180, 180).png().toFile(join(DIST, 'apple-touch-icon.png'));
 // Files copied as they are, such as the Google Search Console verification file.

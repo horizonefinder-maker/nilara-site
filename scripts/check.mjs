@@ -114,6 +114,13 @@ for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'PerplexityBot', 'Ch
   if (new RegExp(`User-agent: ${bot}\\b`, 'i').test(robots)) problems.push(`robots.txt has a rule for ${bot}; search and user-triggered AI agents should fall under "User-agent: *"`);
 }
 if (!existsSync(join(DIST, '404.html'))) problems.push('no 404 page');
+// llms.txt must exist and every site link in it must lead to a built page.
+if (!existsSync(join(DIST, 'llms.txt'))) problems.push('no llms.txt');
+else for (const [, u] of readFileSync(join(DIST, 'llms.txt'), 'utf8').matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
+  if (!u.startsWith(BASE + '/') || u.endsWith('.xml')) continue;
+  const path = u.slice(BASE.length);
+  if (!existsSync(path.endsWith('/') ? join(DIST, path, 'index.html') : join(DIST, path))) problems.push(`llms.txt links to ${path}, which is not built`);
+}
 
 console.log(`Checked ${pages.length} pages.`);
 for (const w of warn) console.log(`  note  ${w}`);
