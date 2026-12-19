@@ -105,7 +105,7 @@ export const PAGES = [
     <section class="shell stays" id="stays">
       <div class="heading"><div><p class="kicker">Stay options</p><h2>2BHK cottages and A-Frames in Mananthavady.</h2></div><p>Two-bedroom cottages for families and friends, and air-conditioned A-Frames for couples and small families. ${h.link('/cottages/', 'See tariff and occupancy')}.</p></div>
       <div class="stay-list">
-        <article class="stay">${h.img('room1', { sizes: '(max-width:760px) 100vw, 50vw' })}<span class="stay-tag">8 cottages · up to 7 guests</span><div class="stay-copy"><h3>Two-bedroom cottages</h3><p>Two bedrooms, one attached and one common bathroom. Five have one AC bedroom; three are non-AC.${h.cfg.showPrices ? ` From ${inr(h.cfg.rates.cottageNonAc)} a night with breakfast.` : ''}</p><a href="/cottages/#two-bedroom">Cottage details →</a></div></article>
+        <article class="stay">${h.img('terrace', { sizes: '(max-width:760px) 100vw, 50vw' })}<span class="stay-tag">8 cottages · up to 7 guests</span><div class="stay-copy"><h3>Two-bedroom cottages</h3><p>Two bedrooms, one attached and one common bathroom. Five have one AC bedroom; three are non-AC.${h.cfg.showPrices ? ` From ${inr(h.cfg.rates.cottageNonAc)} a night with breakfast.` : ''}</p><a href="/cottages/#two-bedroom">Cottage details →</a></div></article>
         <article class="stay">${h.img('aframeRoom', { sizes: '(max-width:760px) 100vw, 50vw' })}<span class="stay-tag">2 A-Frames · up to 4 guests</span><div class="stay-copy"><h3>A-Frame cottages (AC)</h3><p>Fully air-conditioned and cosy — a favourite with couples and small families.${h.cfg.showPrices ? ` ${inr(h.cfg.rates.aFrame)} a night with breakfast.` : ''}</p><a href="/cottages/#a-frame">A-Frame details →</a></div></article>
       </div>
     </section>
@@ -146,7 +146,7 @@ export const PAGES = [
     path: '/cottages/',
     title: 'Cottages & Tariff in Wayanad | Nilara Hills, Mananthavady',
     description: '2BHK cottages (AC and non-AC) and AC A-Frames at Nilara Hills, Mananthavady, Wayanad. Tariff with breakfast, occupancy, extra person rates.',
-    ogImage: 'room1',
+    ogImage: 'terrace',
     crumb: 'Cottages & tariff',
     h1: 'Cottages and A-Frames in Mananthavady, Wayanad',
     lead: 'Ten cottages around a garden and pool: eight two-bedroom cottages for families and friends, and two air-conditioned A-Frames for couples and small families. Breakfast is included.',
@@ -169,7 +169,7 @@ export const PAGES = [
           <li><strong>3 non-AC cottages</strong> — Wayanad’s hill air keeps evenings cool for much of the year.</li>
           <li><strong>Occupancy</strong> — 4 adults and 2 children below 6; maximum 7 guests.</li>
         </ul>
-        <figure>${h.img('room1', { sizes: '(max-width:900px) 100vw, 760px' })}<figcaption>${h.caption('room1')}</figcaption></figure>
+        <figure>${h.img('terrace', { sizes: '(max-width:900px) 100vw, 760px' })}<figcaption>${h.caption('terrace')}</figcaption></figure>
         <h2 id="a-frame">A-Frame cottages</h2>
         <p>Two fully air-conditioned A-Frame cottages with a cosy, sloping-roof design — a favourite with couples and small families. New to A-frames? Read ${h.post('a-frame-stay-wayanad', 'our guide to an A-frame stay in Wayanad')}.</p>
         <ul><li><strong>Occupancy</strong> — 2 adults and 2 children below 6; maximum 4 guests.</li></ul>
