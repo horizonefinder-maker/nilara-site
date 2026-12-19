@@ -3,7 +3,7 @@
 //   npm run build          build dist/
 //   npm run build -- --check   build and fail if anything a release needs is missing
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -336,6 +336,8 @@ const TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended',
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI training crawlers\n${TRAINING_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nDisallow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 writeFileSync(join(DIST, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#17372c"/><circle cx="32" cy="32" r="22" fill="none" stroke="#c7963c" stroke-width="2.5"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#c7963c">N</text></svg>`);
 await sharp(Buffer.from(readFileSync(join(DIST, 'favicon.svg')))).resize(180, 180).png().toFile(join(DIST, 'apple-touch-icon.png'));
+// Files copied as they are, such as the Google Search Console verification file.
+if (existsSync(join(ROOT, 'static'))) cpSync(join(ROOT, 'static'), DIST, { recursive: true });
 writeFileSync(join(DIST, '_headers'), `/images/*\n  Cache-Control: public, max-age=2592000\n/*.svg\n  Cache-Control: public, max-age=2592000\n`);
 
 console.log(`Built ${PAGES.length} pages, ${LIVE.length} live blog post(s)${drafts ? ` and ${PREVIEWS.length} draft preview(s) (noindex)` : ''}, ${Object.keys(IMG).length} photos, sitemap.xml and robots.txt into dist/.`);
