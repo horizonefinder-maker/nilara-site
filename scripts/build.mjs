@@ -148,7 +148,7 @@ function enquiry() {
 function resortData(pageImages) {
   const a = cfg.address;
   const d = {
-    '@type': 'Resort', '@id': `${BASE}/#resort`, name: cfg.name, alternateName: cfg.shortName, url: `${BASE}/`,
+    '@type': 'Resort', '@id': `${BASE}/#resort`, name: cfg.name, alternateName: ['Nilara Hills Resort', cfg.shortName], url: `${BASE}/`,
     description: `Boutique resort ${cfg.distanceFromTown} from Mananthavady, Wayanad, Kerala: eight two-bedroom cottages and two AC A-Frames with a swimming pool, breakfast, kids' play area, BBQ, DJ hall and a 150-seat conference hall.`,
     image: pageImages, logo: abs(IMG.logo.src), email: cfg.email,
     address: { '@type': 'PostalAddress', ...(a.street && { streetAddress: a.street }), addressLocality: a.locality, addressRegion: a.region, ...(a.postalCode && { postalCode: a.postalCode }), addressCountry: a.country },
@@ -295,7 +295,7 @@ ${hero ? `<link rel="preload" as="image" href="${hero.src}" imagesrcset="${hero.
     <div class="footer-column"><b>Reservations</b><a href="/#book">Send an enquiry</a>${cfg.phone ? `<a href="tel:${cfg.phone.replace(/[^\d+]/g, '')}">${esc(cfg.phone)}</a>` : ''}${cfg.whatsapp ? `<a href="https://wa.me/${cfg.whatsapp.replace(/\D/g, '')}" rel="noopener">WhatsApp ${esc(cfg.whatsapp)}</a>` : ''}<a href="mailto:${cfg.email}">${esc(cfg.email)}</a>${cfg.bookingUrl ? `<a href="${cfg.bookingUrl}" rel="noopener">Check availability</a>` : ''}</div>
     <div class="footer-column"><b>Find us</b><address><span>${addressLine()}</span>${cfg.mapsUrl ? `<a href="${cfg.mapsUrl}" rel="noopener">Google Maps →</a>` : ''}</address><span>Check-in ${time12(cfg.checkIn)} · Check-out ${time12(cfg.checkOut)}</span></div>
   </div>
-  <div class="footer-bottom"><span>© <span id="year">${new Date().getFullYear()}</span> ${esc(cfg.name)}, Mananthavady, Wayanad. By ${esc(cfg.operator)}.</span><span>Made for unhurried days.</span></div>
+  <div class="footer-bottom"><span>© <span id="year">${new Date().getFullYear()}</span> ${esc(cfg.name)}, Mananthavady. By ${esc(cfg.operator)}.</span><span>Made for unhurried days.</span></div>
 </div></footer>
 ${callBar(page)}
 <script>

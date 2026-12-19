@@ -1,12 +1,12 @@
 {
   "_help": "Fill the empty fields, then run: npm run build. Empty fields are left off the website and out of Google's data (the build lists them). Keep name, address and phone exactly the same as on your Google Business Profile.",
   "siteUrl": "https://nilarahills.com",
-  "name": "Nilara Hills Resort",
+  "name": "Nilara Hills Resort Wayanad",
   "shortName": "Nilara Hills",
   "operator": "Horizon Finder India",
   "operatorUrl": "https://horizonfinderindia.com",
-  "phone": "+919539106103",
-  "whatsapp": "+919539106103",
+  "phone": "+91 88919 19494",
+  "whatsapp": "+91 95391 06103",
   "email": "info@horizonfinderindia.com",
   "address": {
     "street": "Kallumottamkunnu, Mananthavady P.O.",
