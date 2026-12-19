@@ -20,7 +20,8 @@
     "lat": "11.8220093",
     "lng": "75.9996925"
   },
-  "mapsUrl": "https://maps.app.goo.gl/q4y4C6EipjYLpNAW8",
+  "mapsUrl": "https://maps.google.com/?cid=16494549112354228909",
+  "directionsUrl": "https://maps.app.goo.gl/kpvA8DA7m9KSX9Mz9",
   "checkIn": "14:00",
   "checkOut": "11:00",
   "showPrices": true,

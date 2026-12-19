@@ -286,7 +286,7 @@ export const PAGES = [
     body: (h) => `
     <div class="shell prose">
       <div>
-        ${h.cfg.mapsUrl ? `<p><a class="button button-dark" href="${h.cfg.mapsUrl}" rel="noopener">Open Nilara Hills in Google Maps <span aria-hidden="true">→</span></a></p>` : ''}
+        <p>${h.cfg.directionsUrl ? `<a class="button button-dark" href="${h.cfg.directionsUrl}" rel="noopener">Get directions in Google Maps <span aria-hidden="true">→</span></a> ` : ''}${h.cfg.mapsUrl ? `<a href="${h.cfg.mapsUrl}" rel="noopener">See Nilara Hills on Google Maps, with photos and reviews</a>` : ''}</p>
         <h2>Address</h2><p>${h.addressLine()}</p>
         <h2>By road</h2>
         <div class="table-wrap"><table class="info-table"><thead><tr><th>From</th><th>Route (approx.)</th></tr></thead><tbody>
